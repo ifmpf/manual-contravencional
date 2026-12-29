@@ -1,0 +1,332 @@
+/* =========================================================
+   ESTILOS EDITORIALES — MANUAL AUTORIDADES CONTRAVENCIONALES
+   Paleta: #e94541 (acento rojo) · #045b98 (detalles azul) · #282727 (texto)
+   Tipografía: Raleway + Montserrat Bold
+   ========================================================= */
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Raleway', system-ui, -apple-system, sans-serif;
+  color: #282727;
+  background-color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.editorial-page {
+  background: #ffffff;
+  max-width: 980px;
+  margin: 1.5rem auto 2.5rem;
+  box-shadow: 0 20px 50px -12px rgba(4, 91, 152, 0.16);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .editorial-page { margin: 0; border-radius: 0; box-shadow: none; }
+}
+
+.chapter-section {
+  padding: 3rem 2rem;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  scroll-margin-top: 6rem;
+}
+
+@media (min-width: 640px) {
+  .chapter-section { padding: 3.5rem 3.5rem; }
+}
+
+section[id], h3[id], h4[id], h5[id] { scroll-margin-top: 6.25rem; }
+
+.cover-title {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #282727;
+  max-width: 18ch;
+}
+
+/* Número de capítulo: Montserrat Bold 55.1 / 66.12 · tracking -25 · #282727 */
+.chapter-number {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.65rem, 5vw, 3.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #282727;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* Título de capítulo: Raleway Medium 36.5 / 37.4 · tracking -25 · bicolor */
+.chapter-title {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.6vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #282727;
+  margin-bottom: 1.75rem;
+}
+
+.chapter-title .accent { color: #e94541; }
+
+.presentation-title {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #282727;
+  margin-bottom: 1.25rem;
+}
+
+.presentation-lead {
+  font-family: 'Raleway', sans-serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.06rem, 1.8vw, 1.2rem);
+  line-height: 1.55;
+  letter-spacing: 0.015em;
+  color: #282727;
+  margin-bottom: 1.5rem;
+}
+
+.presentation-lead .accent { color: #e94541; }
+
+/* Título de tema (h3): Raleway Bold 17.7 / 21.24 · #e94541 */
+.chapter-body h3 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.32rem);
+  line-height: 1.25;
+  color: #e94541;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Subtema nivel 2 (h4): Raleway Medium 14 / 22.4 · tracking -25 · #e94541 */
+.chapter-body h4 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: #e94541;
+  margin-top: 1.65rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Subtema nivel 3 (h5): criterio de las capturas SemiBold #282727 */
+.chapter-body h5 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 600;
+  font-size: 1.03rem;
+  line-height: 1.45;
+  color: #282727;
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Texto común: Raleway Regular · tracking 25 (0.025em) · #282727 */
+.chapter-body p {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: 0.025em;
+  color: #282727;
+  margin-bottom: 1rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+@media (max-width: 640px) {
+  .chapter-body p, .chapter-body li { text-align: left; }
+}
+
+.chapter-body ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.chapter-body ul > li {
+  position: relative;
+  padding-left: 1.35rem;
+  margin-bottom: 0.55rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0.025em;
+  color: #282727;
+}
+
+.chapter-body ul > li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #045b98;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.chapter-body ul ul { margin: 0.5rem 0 0.25rem; }
+.chapter-body ul ul > li::before { content: '▹'; color: #e94541; }
+
+.chapter-body ol {
+  padding-left: 1.5rem;
+  margin: 0.75rem 0 1.25rem;
+  list-style-type: lower-alpha;
+}
+
+.chapter-body ol > li {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0.025em;
+}
+
+/* Citas: Raleway Italic · tracking 25 · #282727 */
+.chapter-body blockquote {
+  font-family: 'Raleway', sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  letter-spacing: 0.025em;
+  color: #282727;
+  background-color: #f0f6fb;
+  border-left: 4px solid #045b98;
+  padding: 1rem 1.25rem;
+  margin: 1.4rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.chapter-body blockquote p:last-child { margin-bottom: 0; }
+
+.footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #cbd5e1;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.footnotes ol { list-style: decimal; padding-left: 1.25rem; margin: 0; }
+.footnotes li { margin-bottom: 0.5rem; }
+.footnote-ref { color: #045b98; font-weight: 700; text-decoration: none; padding: 0 1px; }
+.footnote-ref:hover { color: #e94541; text-decoration: underline; }
+
+.signature-block {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid #045b98;
+  max-width: 24rem;
+  margin-left: auto;
+  text-align: right;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.signature-block strong { color: #045b98; display: block; }
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  background: #ffffff;
+}
+
+.manual-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  min-width: 680px;
+}
+
+.manual-table th, .manual-table td {
+  border: 1px solid #64748b;
+  padding: 0.65rem 0.75rem;
+  vertical-align: top;
+  text-align: left;
+  color: #282727;
+}
+
+.manual-table .band-title { background-color: #045b98; color: #ffffff; font-weight: 700; font-size: 0.95rem; text-align: left; }
+.manual-table .band-title-center { background-color: #045b98; color: #ffffff; font-weight: 700; text-align: center; }
+.manual-table .col-conseq { background-color: #e5e7eb; }
+.manual-table .band-dark { background-color: #3f464d; color: #ffffff; font-weight: 700; text-align: center; }
+.manual-table .col-num { width: 3.25rem; text-align: center; font-weight: 700; }
+.manual-table .col-resp { width: 5.5rem; text-align: center; font-weight: 600; white-space: nowrap; }
+.manual-table .ficha-note { background-color: #f8fafc; font-size: 0.86rem; }
+.manual-table ul { margin: 0.35rem 0; padding-left: 1rem; list-style: disc; }
+.manual-table ul > li { padding-left: 0; margin-bottom: 0.25rem; font-size: 0.88rem; letter-spacing: 0; }
+.manual-table ul > li::before { content: none; }
+
+.ficha-banner {
+  background-color: #1e5092;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  padding: 0.85rem 1rem;
+  text-align: center;
+  border-radius: 6px;
+  margin-top: 1.5rem;
+}
+
+.ficha-alert { color: #e94541; font-weight: 700; font-size: 0.9rem; text-align: center; margin: 0.75rem 0 0; }
+.ficha-alert span { color: #045b98; font-weight: 600; }
+
+.flujograma-frame {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+
+.flujograma-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0.75rem; }
+.flujograma-scroll svg { min-width: 780px; width: 100%; height: auto; display: block; }
+
+.toc-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #045b98;
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+}
+
+.toc-card a { transition: color 0.15s ease; }
+.toc-card a:hover { color: #e94541; }
+
+.drawer-link-active {
+  background-color: #f0f6fb;
+  color: #045b98 !important;
+  font-weight: 700;
+  border-left: 3px solid #e94541;
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #ffffff !important; color: #282727 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .no-print { display: none !important; }
+  .editorial-page { max-width: 100% !important; margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+  .print-page-break { page-break-before: always; break-before: page; }
+  .avoid-break, .flujograma-frame, blockquote { page-break-inside: avoid !important; break-inside: avoid !important; }
+  .table-scroll { overflow: visible !important; }
+  .manual-table { min-width: 0 !important; font-size: 8pt !important; }
+  h2, h3, h4, h5 { page-break-after: avoid !important; break-after: avoid !important; }
+}

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual para Autoridades de Juzgamiento Contravencional — IF MPF Córdoba</title>
+  <meta name="description" content="Manual para Autoridades de Juzgamiento Contravencional. Edición 2026. Ministerio Público Fiscal y Ministerio de Justicia y Trabajo de la Provincia de Córdoba." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Raleway + Montserrat Bold -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandred: '#e94541',
+            brandblue: '#045b98',
+            brandbluedark: '#034473',
+            brandbluesoft: '#f0f6fb',
+            ink: '#282727',
+            surface: '#f8fafc'
+          },
+          fontFamily: {
+            raleway: ['Raleway', 'system-ui', '-apple-system', 'sans-serif'],
+            montserrat: ['Montserrat', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="font-raleway text-ink bg-[#e2e8f0] antialiased">
+
+  <!-- BARRA SUPERIOR FIJA + BREADCRUMB DISCRETO (NO IMPRIMIBLE) -->
+  <header class="no-print sticky top-0 z-50 bg-brandblue text-white shadow-md border-b-2 border-brandred">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="btn-open-toc"
+          type="button"
+          aria-label="Abrir índice del manual"
+          aria-controls="toc-drawer"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 transition-colors shrink-0"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+
+        <span class="inline-block w-1.5 h-8 bg-brandred rounded-sm shrink-0"></span>
+
+        <div class="min-w-0">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-blue-100 font-semibold leading-none truncate">
+            Instituto de Formación · MPF Córdoba
+          </p>
+          <a href="#portada" class="block text-sm font-bold text-white truncate mt-0.5 hover:underline">
+            Manual para Autoridades de Juzgamiento Contravencional
+          </a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <nav class="hidden lg:flex items-center gap-4 text-xs text-blue-50 font-semibold">
+          <a href="#autoridades" class="hover:text-white transition-colors">Autoridades</a>
+          <a href="#indice" class="hover:text-white transition-colors">Índice</a>
+          <a href="#cap-02" class="hover:text-white transition-colors">Flujograma</a>
+          <a href="#cap-11" class="hover:text-white transition-colors">Bibliografía</a>
+          <a href="#creditos" class="hover:text-white transition-colors">Créditos</a>
+        </nav>
+
+        <a
+          href="Manual-Autoridades-Contravencionales.pdf"
+          download="Manual-Autoridades-Contravencionales-2026.pdf"
+          class="inline-flex items-center gap-2 bg-white hover:bg-blue-50 text-brandblue text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg shadow transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+          </svg>
+          <span class="hidden sm:inline">Descargar PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Breadcrumb discreto de lectura -->
+    <div id="breadcrumb-bar" class="bg-brandbluedark/95 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1 flex items-center gap-2 text-[11px] text-blue-100 overflow-x-auto whitespace-nowrap">
+        <a href="#portada" class="hover:text-white font-semibold">Manual</a>
+        <span aria-hidden="true" class="text-brandred font-bold">›</span>
+        <span id="breadcrumb-current" class="font-medium text-white truncate">Portada</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PANEL LATERAL (DRAWER) CON ÍNDICE INTERACTIVO -->
+  <div id="toc-backdrop" class="no-print fixed inset-0 z-50 bg-slate-900/50 hidden opacity-0 transition-opacity"></div>
+  <aside
+    id="toc-drawer"
+    class="no-print fixed top-0 left-0 z-50 h-full w-80 max-w-[88vw] bg-white shadow-2xl border-r border-slate-200 -translate-x-full transition-transform duration-200 flex flex-col"
+    aria-label="Índice de navegación"
+  >
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-surface">
+      <span class="text-sm font-bold uppercase tracking-wider text-brandblue">Índice del manual</span>
+      <button id="btn-close-toc" type="button" aria-label="Cerrar índice" class="w-8 h-8 rounded-md hover:bg-slate-200 flex items-center justify-center text-ink">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav id="drawer-toc-links" class="overflow-y-auto px-4 py-4 space-y-1 text-sm flex-1"></nav>
+  </aside>
+
+  <!-- CONTENEDOR EDITORIAL PRINCIPAL -->
+  <main class="editorial-page">
+
+    <!-- PORTADA WEB (LOGOS SOBRE FONDO CLARO + CARÁTULA) -->
+    <section id="portada" data-breadcrumb="Portada" class="bg-white overflow-hidden">
+      <div class="bg-white px-6 sm:px-12 py-6 border-b border-slate-200 flex flex-wrap items-center justify-between gap-6">
+        <img
+          src="assets/logo-mpf.png"
+          alt="Ministerio Público Fiscal — Poder Judicial de la Provincia de Córdoba"
+          class="h-12 sm:h-14 w-auto object-contain"
+        />
+        <img
+          src="assets/logo-if.png"
+          alt="Instituto de Formación — Ministerio Público Fiscal"
+          class="h-11 sm:h-12 w-auto object-contain"
+        />
+        <img
+          src="assets/logo-mjt.png"
+          alt="Ministerio de Justicia y Trabajo — Gobierno de la Provincia de Córdoba"
+          class="h-9 sm:h-10 w-auto object-contain"
+        />
+      </div>
+
+      <div class="relative w-full h-44 sm:h-64 md:h-72 overflow-hidden bg-brandblue">
+        <img
+          src="assets/caratula.jpg"
+          alt="Ilustración de portada — Manual para Autoridades de Juzgamiento Contravencional"
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+      </div>
+
+      <div class="px-8 sm:px-14 py-12 sm:py-16 bg-white">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-brandblue mb-4">Edición 2026 · Córdoba</p>
+        <h1 class="cover-title">
+          <span class="text-brandred">Manual</span> para Autoridades de Juzgamiento Contravencional
+        </h1>
+        <div class="h-1 w-20 bg-brandblue mt-6 rounded-full"></div>
+
+        <div class="no-print mt-8 flex flex-wrap gap-3">
+          <a href="#indice" class="inline-flex items-center gap-2 bg-brandblue hover:bg-brandbluedark text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors shadow-sm">
+            Explorar índice
+          </a>
+          <a href="#presentacion-mpf" class="inline-flex items-center gap-2 bg-brandred hover:bg-[#d23834] text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors shadow-sm">
+            Comenzar lectura
+          </a>
+          <a href="Manual-Autoridades-Contravencionales.pdf" download="Manual-Autoridades-Contravencionales-2026.pdf" class="inline-flex items-center gap-2 bg-surface hover:bg-slate-200 text-ink border border-slate-300 font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">
+            Descargar PDF original
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTORIDADES (ADAPTADO AL DISEÑO DE informe2026) -->
+    <section id="autoridades" data-breadcrumb="Autoridades" class="print-page-break px-8 sm:px-14 py-14 bg-surface border-t border-slate-200">
+      <div class="mb-10 border-b border-slate-200 pb-5">
+        <h2 class="text-2xl sm:text-3xl font-bold text-brandblue tracking-tight">Autoridades</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="avoid-break bg-white border border-slate-200 border-t-4 border-t-brandred rounded-xl p-6 shadow-sm">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-brandblue mb-4">Gobierno de la Provincia de Córdoba</h3>
+          <div class="mb-5 pb-4 border-b border-slate-200">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Gobernador</p>
+            <p class="text-sm font-bold text-ink mt-1.5 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brandblue shrink-0"></span>
+              <span>Martín <strong>LLARYORA</strong></span>
+            </p>
+          </div>
+
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brandblue mb-3">Ministerio de Justicia y Trabajo</h4>
+          <ul class="space-y-3 text-sm text-ink">
+            <li>
+              <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Ministro de Justicia y Trabajo</p>
+              <p class="font-bold mt-1 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brandblue shrink-0"></span>
+                <span>Julián <strong>LÓPEZ</strong></span>
+              </p>
+            </li>
+            <li>
+              <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Secretario de Justicia</p>
+              <p class="font-bold mt-1 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brandblue shrink-0"></span>
+                <span>Leandro <strong>GORIA</strong></span>
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="avoid-break bg-white border border-slate-200 border-t-4 border-t-brandblue rounded-xl p-6 shadow-sm">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-brandblue mb-4">Ministerio Público Fiscal</h3>
+          <div class="mb-4 pb-4 border-b border-slate-200">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Fiscal General</p>
+            <p class="text-sm font-bold text-ink mt-1.5 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brandred shrink-0"></span>
+              <span>Carlos Rubén <strong>LEZCANO</strong></span>
+            </p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-2">Fiscales Generales Adjuntos</p>
+            <ul class="space-y-1.5 text-sm text-ink font-bold">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brandred shrink-0"></span><span>José Antonio <strong>GÓMEZ DEMMEL</strong></span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brandred shrink-0"></span><span>Héctor René <strong>DAVID</strong></span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brandred shrink-0"></span><span>Bettina Graciela <strong>CROPPI</strong></span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brandred shrink-0"></span><span>Alejandro Augusto <strong>PÉREZ MORENO</strong></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÍNDICE INTERACTIVO (SIN NÚMEROS DE PÁGINA) -->
+    <section id="indice" data-breadcrumb="Índice" class="print-page-break px-8 sm:px-14 py-14 bg-white border-t border-slate-200">
+      <div class="mb-8 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-brandblue mb-1">Navegación</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight"><span class="text-brandred">Contenido</span></h2>
+      </div>
+      <div id="page-toc-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- CONTENEDOR DE CAPÍTULOS CARGADOS DINÁMICAMENTE -->
+    <div id="file-protocol-warning" class="hidden mx-8 sm:mx-14 my-8 p-5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm">
+      <p class="font-bold mb-1">Vista local detectada</p>
+      <p>Los capítulos se cargan dinámicamente con <code>fetch()</code>. En <strong>GitHub Pages</strong> funcionan directamente; para previsualizar en tu computadora, abrí esta carpeta con un servidor local (por ejemplo, la extensión <em>Live Server</em> de VS Code o cualquier servidor HTTP).</p>
+    </div>
+
+    <div id="capitulos-container"></div>
+
+    <!-- CRÉDITOS (AL FINAL · ©2026) -->
+    <section id="creditos" data-breadcrumb="Créditos" class="print-page-break px-8 sm:px-14 py-14 bg-surface border-t border-slate-200">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-brandblue tracking-tight mb-6">Créditos</h2>
+
+        <div class="space-y-4 text-sm text-ink leading-relaxed">
+          <div>
+            <p class="font-bold text-base">Manual para Autoridades de Juzgamiento Contravencional</p>
+            <p class="font-semibold text-brandblue mt-1">©2026, EDICIONES DEL INSTITUTO</p>
+            <p class="text-slate-600">Francisco N. Laprida 731, Of. 217 · 5000 Córdoba Capital · República Argentina</p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-brandred mb-2">Autores</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
+              <li>Constanza Gigena</li>
+              <li>Cristina García Lucero</li>
+              <li>Daniel Ballistreri</li>
+              <li>Flavia Tissera Córdoba</li>
+              <li>Gustavo Coppini</li>
+              <li>Joaquín Morelli</li>
+              <li>Lucas Crisafulli</li>
+              <li>Lourdes Compagnucci</li>
+              <li>Matías Gattesco</li>
+              <li>Marina Victoria</li>
+              <li>Raquel Garrido</li>
+            </ul>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-brandred mb-1">Diseño y maquetación</h3>
+            <p>Mariana de la Torre</p>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center gap-6 bg-white border border-slate-200 rounded-xl p-5">
+            <img src="assets/logo-ediciones.png" alt="Ediciones del Instituto — Instituto de Formación MPF" class="h-12 w-auto object-contain" />
+            <img src="assets/logo-if.png" alt="Instituto de Formación — Ministerio Público Fiscal" class="h-11 w-auto object-contain" />
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row sm:items-center gap-5 bg-white border border-slate-200 rounded-xl p-5">
+            <a
+              href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 inline-block"
+              aria-label="Licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 42" width="120" height="42" role="img" aria-label="CC BY-NC-SA 4.0">
+                <rect x="0.5" y="0.5" width="119" height="41" rx="4" fill="#2b2b2b" stroke="#525252" stroke-width="1"/>
+                <rect x="1" y="1" width="118" height="29" rx="3" fill="#e5e5e5"/>
+                <circle cx="17" cy="15.5" r="10.5" fill="#2b2b2b"/>
+                <circle cx="17" cy="15.5" r="8.4" fill="#e5e5e5"/>
+                <path d="M16.2 13.6a2.7 2.7 0 1 0 0 3.8l-1.3-1a1.2 1.2 0 1 1 0-1.8zM21.4 13.6a2.7 2.7 0 1 0 0 3.8l-1.3-1a1.2 1.2 0 1 1 0-1.8z" fill="#2b2b2b"/>
+                <circle cx="45" cy="15.5" r="10.5" fill="#2b2b2b"/>
+                <circle cx="45" cy="15.5" r="8.4" fill="#e5e5e5"/>
+                <circle cx="45" cy="10.9" r="1.8" fill="#2b2b2b"/>
+                <path d="M42.3 13.4c-.6 0-1 .4-1 1v4h1.3v3.8h4.8v-3.8h1.3v-4c0-.6-.4-1-1-1z" fill="#2b2b2b"/>
+                <circle cx="74" cy="15.5" r="10.5" fill="#2b2b2b"/>
+                <circle cx="74" cy="15.5" r="8.4" fill="#e5e5e5"/>
+                <path d="M74.8 11.4v-1.2h-1.6v1.2c-1.5.2-2.4 1-2.4 2.2 0 1.4 1.1 2 2.4 2.3v2.3c-.7-.1-1.3-.5-1.5-1.1l-1.5.6c.4 1.1 1.4 1.8 3 1.9v1.2h1.6v-1.2c1.6-.2 2.6-1.1 2.6-2.4 0-1.4-1.1-2-2.6-2.3v-2.1c.5.1 1 .4 1.2.9l1.4-.6c-.3-1-1.2-1.6-2.6-1.7zm-1.6 3.2c-.6-.2-.9-.4-.9-.9s.3-.8.9-.9zm1.6 1.9c.7.2 1 .5 1 1s-.4.8-1 1z" fill="#2b2b2b"/>
+                <line x1="67" y1="11.2" x2="81" y2="19.8" stroke="#2b2b2b" stroke-width="2.1"/>
+                <circle cx="103" cy="15.5" r="10.5" fill="#2b2b2b"/>
+                <circle cx="103" cy="15.5" r="8.4" fill="#e5e5e5"/>
+                <path d="M103 9.7c-2.6 0-4.7 1.6-5.4 3.9l1.9.6c.4-1.4 1.8-2.4 3.5-2.4 2 0 3.6 1.6 3.6 3.7s-1.6 3.7-3.6 3.7c-1.3 0-2.5-.7-3.1-1.7l1.8-1.1-4.8-.6-.4 4.8 1.7-1c1 1.7 2.8 2.8 4.8 2.8 3.2 0 5.7-2.6 5.7-5.8s-2.5-5.8-5.7-5.8z" fill="#2b2b2b"/>
+                <text x="60" y="38.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" letter-spacing="0.8">BY-NC-SA 4.0</text>
+              </svg>
+            </a>
+            <div class="text-xs text-slate-600 leading-relaxed space-y-1.5">
+              <p>Se permite la reproducción total o parcial de este manual con cita, su incorporación a un sistema informático, su transmisión en cualquier forma por cualquier medio, sea este electrónico, mecánico, fotocopia, grabación u otros métodos. No se autorizan usos comerciales.</p>
+              <p>Todo el contenido de este manual se encuentra disponible bajo licencia <strong>Creative Commons Atribución-No comercial-CompartirIgual Internacional 4.0</strong>, por lo cual serán válidos todos los usos establecidos por esta licencia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="bg-brandblue text-blue-50 px-8 sm:px-14 py-8 border-t-4 border-t-brandred">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+        <div>
+          <p class="font-bold text-white">Instituto de Formación del MPF</p>
+          <p class="mt-0.5">Laprida N° 731 - 2do piso (5000) Córdoba</p>
+          <p class="mt-0.5">(0351) 4481616 - Int. 30121/122/123</p>
+        </div>
+        <div class="shrink-0 bg-white rounded-md px-3.5 py-2 shadow-sm inline-flex items-center justify-center self-start sm:self-center">
+          <img
+            src="assets/logo-mpf-siglas.png"
+            alt="Ministerio Público Fiscal — Poder Judicial de la Provincia de Córdoba"
+            class="h-8 sm:h-9 w-auto object-contain block"
+          />
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL AMPLIABLE (ZOOM) PARA EL FLUJOGRAMA -->
+  <div id="flujo-modal" class="no-print fixed inset-0 z-[60] hidden bg-slate-950/85 flex flex-col" role="dialog" aria-modal="true" aria-label="Vista ampliada del flujograma">
+    <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-brandblue text-white border-b border-brandred">
+      <span class="text-sm font-bold truncate">Flujograma de casos contravencionales</span>
+      <div class="flex items-center gap-2">
+        <button id="flujo-zoom-out" type="button" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-xs font-bold">−</button>
+        <span id="flujo-zoom-label" class="text-xs font-semibold w-12 text-center">100%</span>
+        <button id="flujo-zoom-in" type="button" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-xs font-bold">+</button>
+        <button id="flujo-zoom-reset" type="button" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-xs font-semibold">Ajustar</button>
+        <button id="flujo-modal-close" type="button" aria-label="Cerrar vista ampliada" class="ml-2 px-3 py-1 rounded bg-brandred hover:bg-[#d23834] text-xs font-bold">Cerrar</button>
+      </div>
+    </div>
+    <div id="flujo-modal-viewport" class="flex-1 overflow-auto p-4 sm:p-8 flex items-start justify-center bg-slate-900">
+      <div id="flujo-modal-stage" class="bg-white rounded-lg shadow-2xl p-3 origin-top-left transition-transform"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
